@@ -2,6 +2,7 @@ import math      # Gives us access to math.inf (Infinity), representing a road t
 
 # Reuse the existing algorithms directly, instead of duplicating them here
 from algorithms import repeated_dijkstra, floyd_warshall
+from visualization import print_adjacency_list, visualize_graph
 
 
 def enter_graph_manually():
@@ -38,11 +39,7 @@ def enter_graph_manually():
         # Add this exact same edge to the Adjacency Matrix format
         matrix[source][destination] = weight
 
-    # Reuse the existing sample/random graph visualization functions from main.py, instead of
-    # duplicating them here. Imported locally to avoid a circular import with main.py, which
-    # itself imports enter_graph_manually() from this file.
-    from main import print_adjacency_list, visualize_graph
-
+    # Reuse the shared visualization helpers (visualization.py)
     # Show the manually entered graph as text, then as a NetworkX drawing, before running any algorithm
     print_adjacency_list(adj_list, title="Generated Manual Graph")
     visualize_graph(adj_list, title="Generated Manual Graph")

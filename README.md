@@ -20,7 +20,12 @@ Team3-Algo-Project/
 ├── algorithms.py
 ├── graph_input.py
 ├── main.py
-├── Team3_All_Pairs_Shortest_Path_Paper.pdf
+├── visualization.py
+├── results_chart.py
+├── requirements.txt
+├── tests/
+│   └── test_algorithms.py
+├── Research paper/
 ├── README.md
 
 ```
@@ -77,9 +82,10 @@ The following modules are included with Python:
 
 # How to Run
 
-Run the project using:
+Install the dependencies (Python 3.10+), then run the project:
 
 ```bash
+pip install -r requirements.txt
 python main.py
 ```
 
@@ -217,6 +223,12 @@ The project verifies that **Repeated Dijkstra** and **Floyd-Warshall** produce i
 - Manually entered graphs.
 
 If any mismatch is detected, the program raises an **AssertionError** or displays a verification failure message.
+
+Automated tests check the same property on seeded random graphs, plus a hand-checked 4-vertex graph:
+
+```bash
+python -m pytest -q
+```
 
 ---
 
